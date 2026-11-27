@@ -290,3 +290,14 @@ Project Overview
 
 # Task 2: Encrypted TLS Web Socket Orchestration
 * >> User-Space HTTPS Deployment: Wrapped a Python HTTP server socket inside a TLS server context (`ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)`) using the generated certificate chain, establishing an encrypted web listener on Port 8443 completely headless.
+  
+
+  ## SOC Log Analysis, Regex Threat Hunting & Intrusion Detection (Day 24 Log)
+
+# Task 1: Authentication Log Triage & Regex IP Extraction
+* >>Event Filtering: Isolated failed SSH authentication events (`Failed password`) from enterprise system logs (`auth_events.log`) completely via CLI stream filters.
+* >>Regex Pipeline Ranking: Chained Extended Regular Expressions (`grep -oE`) with `sort` and `uniq -c` to extract, group, and rank attacking IPv4 addresses by attempt frequency.
+
+# Task 2: Automated SOC Threat-Hunting Parser Scripting
+* >>Threshold Detection Engine: Engineered a Bash SOC auditing script (`threat_hunter.sh`) utilizing `while read` loops and conditional threshold logic (`THRESHOLD=3`) to classify high-volume brute-force attacks (`[CRITICAL ALERT]`) versus low-volume probes (`[WARNING]`).
+
