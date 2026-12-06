@@ -301,3 +301,13 @@ Project Overview
 # Task 2: Automated SOC Threat-Hunting Parser Scripting
 * >>Threshold Detection Engine: Engineered a Bash SOC auditing script (`threat_hunter.sh`) utilizing `while read` loops and conditional threshold logic (`THRESHOLD=3`) to classify high-volume brute-force attacks (`[CRITICAL ALERT]`) versus low-volume probes (`[WARNING]`).
 
+
+# Git Version Control & Infrastructure-as-Code (IaC) Workflows (Day 25 Log)
+
+# Task 1: Local Repository Initialization & Configuration Tracking
+* Version Control Setup:** Initialized a CLI Git repository (`git init -b main`) within `~/IaC_Operations/firewall-config` and established a baseline production firewall configuration (`ufw_rules.conf`).
+
+# Task 2: Isolated Feature Branching, Diff Auditing & Merging
+* Branch Isolation:** Created and checked out a dedicated security branch (`security/harden-ssh-port`) to prevent direct unverified edits against `main`.
+* Line-by-Line Change Auditing:** Executed `git diff` to verify the removal of default SSH Port 22 and addition of hardened Port 2222 and rate-limiting parameters prior to merging.
+* Fast-Forward Integration:** Merged validated security updates back into `main` (`9e19e4d`) and verified linear commit history via `git log --oneline --graph`.
