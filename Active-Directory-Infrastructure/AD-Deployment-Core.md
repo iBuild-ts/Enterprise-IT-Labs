@@ -311,3 +311,13 @@ Project Overview
 * Branch Isolation:** Created and checked out a dedicated security branch (`security/harden-ssh-port`) to prevent direct unverified edits against `main`.
 * Line-by-Line Change Auditing:** Executed `git diff` to verify the removal of default SSH Port 22 and addition of hardened Port 2222 and rate-limiting parameters prior to merging.
 * Fast-Forward Integration:** Merged validated security updates back into `main` (`9e19e4d`) and verified linear commit history via `git log --oneline --graph`.
+
+
+# REST APIs, cURL Diagnostics & JSON Telemetry Parsing (Day 26 Log)
+
+# Task 1: HTTP Header Diagnostics & Payload Triage
+* >> Endpoint Root-Cause Analysis: Diagnosed a `JSONDecodeError` caused by querying an HTML frontend endpoint (`github.com`) instead of the dedicated REST API subdomain (`https://github.com`).
+* >> HTTP Status & Webhook Verification:** Utilized `curl` status extraction (`-w "%{http_code}"`) and JSON `POST` payload testing (`Content-Type: application/json`) to verify API gateway health.
+
+# Task 2: Automated JSON Telemetry Parsing
+* >> CLI JSON Extraction:** Built an automated Bash health-check utility (`api_health_check.sh`) piping raw REST API responses into Python's `json` module to extract and format structured identity fields (`login`, `public_repos`, `type`).
